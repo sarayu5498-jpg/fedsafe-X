@@ -65,4 +65,32 @@ Note on demo_prototype/ vs. fl_research_suite/:Scripts in demo_prototype/ (fl_tr
 
 Note on Model Backbones (DistilmBERT vs. mBERT):All federated training, Dirichlet scaling, poisoning, latency, and LIME experiments (Tables 6–8, 11–14) use distilbert-base-multilingual-cased (DistilmBERT, 135.3 M parameters) as the federated backbone. Full-capacity bert-base-multilingual-uncased (mBERT, 167.4 M parameters) is evaluated in the centralised encoder benchmark (Table 5) and used as the worst-case payload benchmark for secure-aggregation overhead (Table 9).
 
-Note on Moderation Policy Alignment (Table 2):In accordance with Section 4.8 and Table 2 of the manuscript, automated enforcement in FedSafe-X escalates deterministically across three tiers: Tier 1 warnings ($P \ge 0.65$), Tier 2 temporary 60-second mutes ($P \ge 0.85$, HTTP 429), and Tier 3 immediate automated account suspension upon reaching 10 accumulated strikes. Automating the 10-strike ban prevents social engineering or manipulation of human moderators, while the simultaneously generated `HMAC-SHA256` pseudonymous, `SHA-256` hash-chained, `Ed25519`-signed PDF report (`backend/forensic_generator.py`) preserves an immutable audit trail for appeal verification.
+Note on Moderation Policy Alignment (Table 2):In accordance with Section 4.8 and Table 2 of the manuscript, automated enforcement in FedSafe-X escalates deterministically across three tiers: Tier 1 warnings ($P \ge 0.65$), Tier 2 temporary 60-second mutes ($P \ge 0.85$, HTTP 429), and Tier 3 immediate automated account suspension upon reaching 10 accumulated strikes. Automating the 10-strike ban prevents social engineering or manipulation of human moderators, while the simultaneously generated 'HMAC-SHA256' pseudonymous, 'SHA-256' hash-chained, 'Ed25519'-signed PDF report ('backend/forensic_generator.py') preserves an immutable audit trail for appeal verification.
+
+## Dataset Preparation & Splitting Protocol
+
+1. FedSafe-CM (N = 3,066 messages, pre-assembled in 'backend/'):
+    'backend/dating_app.csv': 1,022 messages (712 harassing / 70.0% toxic prior; 1,000 English Jigsaw Civil Comments + 10 Hinglish + 12 Tanglish).
+    'backend/social_network.csv': 1,022 messages (512 harassing / 50.0% toxic prior; 1,000 English Jigsaw Civil Comments + 11 Hinglish + 11 Tanglish).
+    'backend/gaming_lobby.csv': 1,022 messages (312 harassing / 30.0% toxic prior; 1,000 English Jigsaw Civil Comments + 11 Hinglish + 11 Tanglish).
+    Deterministic Splitting ('70/10/20' train/val/test): Loaded automatically via 'fl_research_suite/config.py', which deduplicates records and performs stratified '70/10/20' splitting by '(label, language)' using fixed random seed '42' for the data split, while training/model seeds vary across '0–4'.
+2. Public Benchmarks (auto-fetched & cached on first run):
+    TweetEval Offensive: 'datasets.load_dataset("tweet_eval", "offensive", split="train[:2500]")', deduplicated and split '70/10/20' stratified by class.
+    DravidianCodeMix Ta-En: 'datasets.load_dataset("dravidian_codemix", "tamilmixsentiment", split="train[:2500]")', binarised ('Positive' -> 0; negative/mixed/offensive -> 1), deduplicated, and split '70/10/20' stratified by class.
+
+
+## Reproducing Manuscript Tables & Figures (Five-Seed vs. Single-Seed Settings)
+
+All experiments share the base hyperparameters defined in 'fl_research_suite/config.py' and archived raw outputs are stored in 'fl_research_suite/results/'.
+
+### Priority Reproduction Commands: Tables 6, 8, and 11
+
+#### 1. Table 6 — Federated vs. Centralised Training ('FedSafe-CM', Natural K = 3 Partition)
+Seed & Regime Configuration:
+Five-seed runs ('seeds 0, 1, 2, 3, 4'): 'Local-only (mean of nodes)' and 'Centralised (upper bound)' (reported as mean and standard deviation (s.d.)).
+Single-seed runs ('seed 0'): 'FedAvg (unmasked)', 'FedSafe-X (ChaCha20 pairwise masking over Z_{2^32})', and 'FedSafe-X + DP' (sigma = 0.5), evaluated via 10,000-resample paired bootstrap test on pooled test predictions.
+Commands:
+  '''bash
+  # Reproduce 5-seed Centralised & Local-only baselines + seed-0 FedAvg / FedSafe-X / DP:
+  python fl_research_suite/run_fl_experiment.py
+  python fl_research_suite/run_revised_experiments.py --experiment table6
