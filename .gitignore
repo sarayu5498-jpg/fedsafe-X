@@ -1,0 +1,18 @@
+# Virtual environments & Python caches
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+fl_research_suite/cache/
+
+# Large model weights & local secrets/outputs
+fl_research_suite/models/
+*.pt
+*.bin
+backend/.env
+backend/forensic_reports/
+backend/*.xlsx
+
+# Frontend dependencies & build folder
+frontend/node_modules/
+frontend/build/

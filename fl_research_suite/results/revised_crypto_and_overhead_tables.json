@@ -1,0 +1,58 @@
+{
+  "table_9": [
+    {
+      "K": 3,
+      "upload_unmasked_MB": 638.42,
+      "upload_masked_MB": 638.42,
+      "client_masking_time_s": 9.291,
+      "server_aggregation_time_s": 1.292,
+      "max_rounding_error": "2.29e-05"
+    },
+    {
+      "K": 20,
+      "upload_unmasked_MB": 638.42,
+      "upload_masked_MB": 638.42,
+      "client_masking_time_s": 29.195,
+      "server_aggregation_time_s": 3.23,
+      "max_rounding_error": "1.53e-04"
+    },
+    {
+      "K": 50,
+      "upload_unmasked_MB": 638.42,
+      "upload_masked_MB": 638.42,
+      "client_masking_time_s": 60.413,
+      "server_aggregation_time_s": 6.949,
+      "max_rounding_error": "3.81e-04"
+    }
+  ],
+  "table_10": [
+    {
+      "channel_noise": "0%",
+      "qber_no_eve": "0.00 \u00b1 0.00%",
+      "qber_with_eve": "24.93 \u00b1 1.76%",
+      "abort_rate_with_eve": "100%",
+      "mean_sifted_bits": 2050.33
+    },
+    {
+      "channel_noise": "2%",
+      "qber_no_eve": "2.02 \u00b1 0.58%",
+      "qber_with_eve": "26.00 \u00b1 2.05%",
+      "abort_rate_with_eve": "100%",
+      "mean_sifted_bits": 2046.59
+    },
+    {
+      "channel_noise": "5%",
+      "qber_no_eve": "5.01 \u00b1 0.90%",
+      "qber_with_eve": "27.82 \u00b1 1.92%",
+      "abort_rate_with_eve": "100%",
+      "mean_sifted_bits": 2048.06
+    },
+    {
+      "channel_noise": "10%",
+      "qber_no_eve": "10.03 \u00b1 1.09%",
+      "qber_with_eve": "29.71 \u00b1 1.81%",
+      "abort_rate_with_eve": "100%",
+      "mean_sifted_bits": 2046.1875
+    }
+  ]
+}

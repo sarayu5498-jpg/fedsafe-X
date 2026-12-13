@@ -1,0 +1,27 @@
+{
+  "report_id": "EVID-1AA69A091266",
+  "pseudonymous_user_id": "1aa69a0912668b46fdbf0257177be7613d8452706e11eac95b52f8815350c0d8",
+  "total_strikes": 1,
+  "final_chain_hash_sha256": "140b6c88bd0e00777a3828dca4bd8ab74de19259f2d1f3a19bf52f6bc211376d",
+  "ed25519_signature": "5ae79fc06cd850b1d3949d7b7c31ada17d571c10aca787c5389c1631877644a5c6bfabcd1f0dd18c5841b8c89db9642d2d4847be778134d3f12326f10b6a9201",
+  "platform_public_key_ed25519": "6d0fb8001d4aa02b5253de532ab2e520e8db5fe19ac14ffd8afc2fc038d981e6",
+  "strike_log": [
+    {
+      "strike_number": 1,
+      "pid": "1aa69a0912668b46fdbf0257177be7613d8452706e11eac95b52f8815350c0d8",
+      "platform_node": "dating_app",
+      "timestamp_utc": "2026-11-18T08:46:34Z",
+      "toxicity_score": 0.5063,
+      "top_lime_tokens": [
+        "finger",
+        "web",
+        "Could",
+        "so",
+        "themselves"
+      ],
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "140b6c88bd0e00777a3828dca4bd8ab74de19259f2d1f3a19bf52f6bc211376d"
+    }
+  ],
+  "privacy_notice": "Raw message text and direct personal identifiers are omitted in compliance with GDPR, CCPA, and India DPDP Act 2023."
+}

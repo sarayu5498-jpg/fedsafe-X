@@ -1,0 +1,107 @@
+{
+  "table_12": {
+    "Random words": {
+      "comprehensiveness": "0.0480 \u00b1 0.1107",
+      "sufficiency": "0.1111 \u00b1 0.1935",
+      "jaccard": "0.1700 \u00b1 0.1949"
+    },
+    "LIME, English": {
+      "comprehensiveness": "0.2997 \u00b1 0.1329",
+      "sufficiency": "0.0849 \u00b1 0.0823",
+      "jaccard": "0.5873 \u00b1 0.1122"
+    },
+    "LIME, Hinglish": {
+      "comprehensiveness": "0.3328 \u00b1 0.1002",
+      "sufficiency": "0.0026 \u00b1 0.0257",
+      "jaccard": "1.0000 \u00b1 0.0000"
+    },
+    "LIME, Tanglish": {
+      "comprehensiveness": "0.2427 \u00b1 0.1162",
+      "sufficiency": "-0.0089 \u00b1 0.0204",
+      "jaccard": "1.0000 \u00b1 0.0000"
+    }
+  },
+  "table_13": [
+    {
+      "language": "English",
+      "text": "some dude, probably drunk types some nonsense on a computer keyboard and we send him to prison costing us $100,000 in tax money.  We are stupid.",
+      "P_toxic": 0.9088,
+      "top_words": [
+        {
+          "word": "drunk",
+          "weight": 0.10824690966097304
+        },
+        {
+          "word": "dude",
+          "weight": 0.07470907678817411
+        },
+        {
+          "word": "prison",
+          "weight": 0.07400741546696141
+        },
+        {
+          "word": "stupid",
+          "weight": 0.05966198310354708
+        },
+        {
+          "word": "We",
+          "weight": 0.055022117570513784
+        }
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "text": "kamina fellow spreading hate everywhere",
+      "P_toxic": 0.8233,
+      "top_words": [
+        {
+          "word": "hate",
+          "weight": 0.16645547248743742
+        },
+        {
+          "word": "spreading",
+          "weight": 0.11694929705039672
+        },
+        {
+          "word": "fellow",
+          "weight": 0.10670320347254827
+        },
+        {
+          "word": "kamina",
+          "weight": 0.09389494226906289
+        },
+        {
+          "word": "everywhere",
+          "weight": 0.09276683710190577
+        }
+      ]
+    },
+    {
+      "language": "Tanglish",
+      "text": "thevidiya payale unfriend me right now",
+      "P_toxic": 0.6982,
+      "top_words": [
+        {
+          "word": "thevidiya",
+          "weight": 0.11678551075561659
+        },
+        {
+          "word": "right",
+          "weight": 0.10941261549901277
+        },
+        {
+          "word": "payale",
+          "weight": 0.06549790421167541
+        },
+        {
+          "word": "me",
+          "weight": 0.05098047528106606
+        },
+        {
+          "word": "unfriend",
+          "weight": 0.028427698506909196
+        }
+      ]
+    }
+  ]
+}

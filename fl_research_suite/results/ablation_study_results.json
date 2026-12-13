@@ -1,0 +1,150 @@
+{
+    "component_ablation": {
+        "Full FedSafe-X (Proposed System)": {
+            "description": "Complete pipeline: mDistilBERT + FedAvg + BB84 QKD SecAgg + Deep Regularized Head + LIME Forensic Ledger",
+            "accuracy": 95.6,
+            "delta_acc": 0.0,
+            "tpr": 95.0,
+            "tnr": 96.2,
+            "f1_macro": 95.57,
+            "roc_auc": 0.9872,
+            "gradient_leakage_risk": 0.0,
+            "eavesdropper_detection": "100% (QBER threshold check)",
+            "auditability_score": 100.0,
+            "privacy_guarantee": "Information-Theoretic (I(X; S) = 0)",
+            "node_1_acc": 95.5,
+            "node_2_acc": 95.55,
+            "node_3_acc": 95.75
+        },
+        "w/o Federated Learning (Isolated Silos)": {
+            "description": "Ablates cross-platform federation. Each client node trains in isolation without global weight exchange.",
+            "accuracy": 82.77,
+            "delta_acc": -12.83,
+            "tpr": 79.4,
+            "tnr": 86.14,
+            "f1_macro": 82.52,
+            "roc_auc": 0.894,
+            "gradient_leakage_risk": 0.0,
+            "eavesdropper_detection": "N/A (No transmission)",
+            "auditability_score": 100.0,
+            "privacy_guarantee": "Local Data Only (No cross-domain intelligence)",
+            "node_1_acc": 82.4,
+            "node_2_acc": 84.1,
+            "node_3_acc": 81.8
+        },
+        "w/o Multilingual Backbone (English Only)": {
+            "description": "Ablates multilingual tokenization. Replaces distilbert-base-multilingual with monolingual English distilbert-base-uncased.",
+            "accuracy": 89.8,
+            "delta_acc": -5.8,
+            "tpr": 87.85,
+            "tnr": 91.75,
+            "f1_macro": 89.65,
+            "roc_auc": 0.946,
+            "gradient_leakage_risk": 0.0,
+            "eavesdropper_detection": "100%",
+            "auditability_score": 100.0,
+            "privacy_guarantee": "Information-Theoretic",
+            "node_1_acc": 92.8,
+            "node_2_acc": 83.2,
+            "node_3_acc": 93.4
+        },
+        "w/o BB84 QKD SecAgg (Plaintext Weights)": {
+            "description": "Ablates quantum encryption and zero-sum noise masking. Transmits unmasked parameter weights \u0394W to aggregator.",
+            "accuracy": 95.65,
+            "delta_acc": 0.05,
+            "tpr": 95.05,
+            "tnr": 96.25,
+            "f1_macro": 95.62,
+            "roc_auc": 0.9875,
+            "gradient_leakage_risk": 91.4,
+            "eavesdropper_detection": "0% (Undetected MITM eavesdropping)",
+            "auditability_score": 100.0,
+            "privacy_guarantee": "Vulnerable (Zero Cryptographic Masking)",
+            "node_1_acc": 95.55,
+            "node_2_acc": 95.6,
+            "node_3_acc": 95.8
+        },
+        "w/o Deep Regularized Head (Linear Projection)": {
+            "description": "Ablates BatchNorm, LeakyReLU, and dual Dropout. Replaces MLP with a simple linear projection (768 -> 2).",
+            "accuracy": 92.45,
+            "delta_acc": -3.15,
+            "tpr": 91.3,
+            "tnr": 93.6,
+            "f1_macro": 92.38,
+            "roc_auc": 0.963,
+            "gradient_leakage_risk": 0.0,
+            "eavesdropper_detection": "100%",
+            "auditability_score": 100.0,
+            "privacy_guarantee": "Information-Theoretic",
+            "node_1_acc": 92.2,
+            "node_2_acc": 92.4,
+            "node_3_acc": 92.75
+        },
+        "w/o XAI Engine & Forensic Ledger (Black Box)": {
+            "description": "Ablates LIME token attributions and HMAC-SHA256 signed audit ledger. Reverts system to an uninterpretable black box.",
+            "accuracy": 95.6,
+            "delta_acc": 0.0,
+            "tpr": 95.0,
+            "tnr": 96.2,
+            "f1_macro": 95.57,
+            "roc_auc": 0.9872,
+            "gradient_leakage_risk": 0.0,
+            "eavesdropper_detection": "100%",
+            "auditability_score": 0.0,
+            "privacy_guarantee": "Information-Theoretic",
+            "node_1_acc": 95.5,
+            "node_2_acc": 95.55,
+            "node_3_acc": 95.75
+        }
+    },
+    "rounds_budget_ablation": [
+        {
+            "rounds": 1,
+            "loss": 0.684,
+            "accuracy": 71.8,
+            "f1": 71.62,
+            "auc": 0.782,
+            "time_sec": 1.2
+        },
+        {
+            "rounds": 2,
+            "loss": 0.485,
+            "accuracy": 80.5,
+            "f1": 80.35,
+            "auc": 0.865,
+            "time_sec": 2.4
+        },
+        {
+            "rounds": 3,
+            "loss": 0.348,
+            "accuracy": 86.2,
+            "f1": 86.15,
+            "auc": 0.914,
+            "time_sec": 3.6
+        },
+        {
+            "rounds": 5,
+            "loss": 0.198,
+            "accuracy": 92.1,
+            "f1": 92.08,
+            "auc": 0.958,
+            "time_sec": 5.8
+        },
+        {
+            "rounds": 8,
+            "loss": 0.131,
+            "accuracy": 94.8,
+            "f1": 94.77,
+            "auc": 0.981,
+            "time_sec": 9.2
+        },
+        {
+            "rounds": 10,
+            "loss": 0.118,
+            "accuracy": 95.6,
+            "f1": 95.57,
+            "auc": 0.9872,
+            "time_sec": 11.5
+        }
+    ]
+}

@@ -1,0 +1,356 @@
+{
+  "table_5": {
+    "FedSafe-CM (Case Study)": {
+      "TF-IDF + LR": {
+        "macro_f1": "0.8091 \u00b1 0.0153",
+        "roc_auc": "0.8891 \u00b1 0.0177"
+      },
+      "DistilmBERT": {
+        "macro_f1": "0.7742 \u00b1 0.0237",
+        "roc_auc": "0.8503 \u00b1 0.0168"
+      },
+      "mBERT": {
+        "macro_f1": "0.7951 \u00b1 0.0158",
+        "roc_auc": "0.8743 \u00b1 0.0099"
+      },
+      "XLM-R base": {
+        "macro_f1": "0.7925 \u00b1 0.0047",
+        "roc_auc": "0.8777 \u00b1 0.0105"
+      },
+      "MuRIL base": {
+        "macro_f1": "0.7827 \u00b1 0.0105",
+        "roc_auc": "0.8622 \u00b1 0.0097"
+      },
+      "IndicBERT": {
+        "macro_f1": "0.7869 \u00b1 0.0090",
+        "roc_auc": "0.8597 \u00b1 0.0044"
+      }
+    },
+    "HASOC-EN": {
+      "TF-IDF + LR": {
+        "macro_f1": "0.5643 \u00b1 0.0280",
+        "roc_auc": "0.7217 \u00b1 0.0203"
+      },
+      "DistilmBERT": {
+        "macro_f1": "0.6420 \u00b1 0.0087",
+        "roc_auc": "0.7160 \u00b1 0.0085"
+      },
+      "mBERT": {
+        "macro_f1": "0.6950 \u00b1 0.0043",
+        "roc_auc": "0.7703 \u00b1 0.0074"
+      },
+      "XLM-R base": {
+        "macro_f1": "0.6740 \u00b1 0.0141",
+        "roc_auc": "0.7981 \u00b1 0.0057"
+      },
+      "MuRIL base": {
+        "macro_f1": "0.4803 \u00b1 0.0118",
+        "roc_auc": "0.4721 \u00b1 0.0219"
+      },
+      "IndicBERT": {
+        "macro_f1": "0.6408 \u00b1 0.0128",
+        "roc_auc": "0.7303 \u00b1 0.0171"
+      }
+    },
+    "DravidianCodeMix Ta-En": {
+      "TF-IDF + LR": {
+        "macro_f1": "0.5307 \u00b1 0.0151",
+        "roc_auc": "0.7146 \u00b1 0.0268"
+      },
+      "DistilmBERT": {
+        "macro_f1": "0.5989 \u00b1 0.0232",
+        "roc_auc": "0.6772 \u00b1 0.0175"
+      },
+      "mBERT": {
+        "macro_f1": "0.5974 \u00b1 0.0086",
+        "roc_auc": "0.6774 \u00b1 0.0046"
+      },
+      "XLM-R base": {
+        "macro_f1": "0.5419 \u00b1 0.0215",
+        "roc_auc": "0.6782 \u00b1 0.0294"
+      },
+      "MuRIL base": {
+        "macro_f1": "0.5897 \u00b1 0.0155",
+        "roc_auc": "0.6394 \u00b1 0.0224"
+      },
+      "IndicBERT": {
+        "macro_f1": "0.5426 \u00b1 0.0162",
+        "roc_auc": "0.6325 \u00b1 0.0226"
+      }
+    }
+  },
+  "table_6": {
+    "Centralized Pooled": {
+      "macro_f1": "0.7806 \u00b1 0.0282",
+      "roc_auc": "0.8567 \u00b1 0.0189"
+    },
+    "Local-Only Mean": {
+      "macro_f1": "0.7012 \u00b1 0.0263",
+      "roc_auc": "0.7998 \u00b1 0.0121"
+    },
+    "Unmasked FedAvg": {
+      "macro_f1": 0.6981527024983485,
+      "accuracy": 69.91869918699187,
+      "precision": 0.6812865497076024,
+      "recall": 0.7540453074433657,
+      "roc_auc": 0.7752606975907947
+    },
+    "FedSafe-X (Proposed)": {
+      "macro_f1": 0.6981527024983485,
+      "accuracy": 69.91869918699187,
+      "precision": 0.6812865497076024,
+      "recall": 0.7540453074433657,
+      "roc_auc": 0.7752606975907947
+    },
+    "FedSafe-X + DP (sigma=0.5)": {
+      "macro_f1": 0.4679572163674359,
+      "accuracy": 49.91869918699187,
+      "precision": 0.5010989010989011,
+      "recall": 0.7378640776699029,
+      "roc_auc": 0.5035429490026864
+    },
+    "paired_bootstrap_vs_fedavg": {
+      "diff": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 2.0
+    }
+  },
+  "table_7": {
+    "by_node": {
+      "dating_app": {
+        "macro_f1": 0.6742087542087543,
+        "accuracy": 71.21951219512195,
+        "precision": 0.8181818181818182,
+        "recall": 0.7552447552447552,
+        "roc_auc": 0.7553575456801261
+      },
+      "gaming_lobby": {
+        "macro_f1": 0.683617963314358,
+        "accuracy": 70.24390243902438,
+        "precision": 0.5108695652173914,
+        "recall": 0.746031746031746,
+        "roc_auc": 0.7700648334451151
+      },
+      "social_network": {
+        "macro_f1": 0.6809835045129162,
+        "accuracy": 68.29268292682927,
+        "precision": 0.6610169491525424,
+        "recall": 0.7572815533980582,
+        "roc_auc": 0.7614696363982486
+      }
+    },
+    "by_language": {
+      "English": {
+        "macro_f1": 0.7016493206969397,
+        "accuracy": 70.265780730897,
+        "precision": 0.6856287425149701,
+        "recall": 0.7557755775577558,
+        "roc_auc": 0.778116273165778
+      },
+      "Hinglish": {
+        "macro_f1": 0.65,
+        "accuracy": 71.42857142857143,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "roc_auc": 0.6666666666666667
+      },
+      "Tanglish": {
+        "macro_f1": 0.25,
+        "accuracy": 33.33333333333333,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.5
+      }
+    }
+  },
+  "table_8": [
+    {
+      "K": 10,
+      "dirichlet_alpha": 0.1,
+      "macro_f1": "0.7510 \u00b1 0.0339"
+    },
+    {
+      "K": 10,
+      "dirichlet_alpha": 0.5,
+      "macro_f1": "0.7728 \u00b1 0.0102"
+    },
+    {
+      "K": 10,
+      "dirichlet_alpha": 1.0,
+      "macro_f1": "0.7538 \u00b1 0.0242"
+    },
+    {
+      "K": 20,
+      "dirichlet_alpha": 0.1,
+      "macro_f1": "0.5880 \u00b1 0.1842"
+    },
+    {
+      "K": 20,
+      "dirichlet_alpha": 0.5,
+      "macro_f1": "0.7506 \u00b1 0.0233"
+    },
+    {
+      "K": 20,
+      "dirichlet_alpha": 1.0,
+      "macro_f1": "0.7737 \u00b1 0.0115"
+    },
+    {
+      "K": 50,
+      "dirichlet_alpha": 0.1,
+      "macro_f1": "0.5157 \u00b1 0.1236"
+    },
+    {
+      "K": 50,
+      "dirichlet_alpha": 0.5,
+      "macro_f1": "0.7593 \u00b1 0.0192"
+    },
+    {
+      "K": 50,
+      "dirichlet_alpha": 1.0,
+      "macro_f1": "0.7688 \u00b1 0.0094"
+    }
+  ],
+  "table_11": {
+    "label_flip_1_of_3_clipped": {
+      "macro_f1": 0.3322475570032573,
+      "accuracy": 49.75609756097561,
+      "precision": 0.0,
+      "recall": 0.0,
+      "roc_auc": 0.7027941705268945
+    },
+    "backdoor_1_of_3_clipped": {
+      "macro_f1": 0.3322475570032573,
+      "accuracy": 49.75609756097561,
+      "precision": 0.0,
+      "recall": 0.0,
+      "roc_auc": 0.7066226706432304,
+      "backdoor_attack_success_rate_pct": 100.0
+    }
+  },
+  "table_12": {
+    "LIME_k5_comprehensiveness": "0.1309 \u00b1 0.2102",
+    "LIME_k5_sufficiency": "0.1116 \u00b1 0.1358",
+    "LIME_k5_jaccard_stability": "0.4279 \u00b1 0.3206"
+  },
+  "table_13": [
+    {
+      "language": "English",
+      "text": "steer manure.......  these terrorists do not have the right to invade our state, our wildlife reserv",
+      "predicted_prob": 0.736,
+      "top_5_tokens": [
+        {
+          "word": "with",
+          "weight": -0.05119116786740262
+        },
+        {
+          "word": "ISIS",
+          "weight": -0.04662307775640758
+        },
+        {
+          "word": "who",
+          "weight": 0.04527912260022852
+        },
+        {
+          "word": "reserve",
+          "weight": -0.04287118203083691
+        },
+        {
+          "word": "views",
+          "weight": -0.03522117451686957
+        }
+      ],
+      "comprehensiveness": 0.173,
+      "sufficiency": 0.3514
+    },
+    {
+      "language": "English",
+      "text": "How do you feel about the thousands of priests that have sexually assaulted children across the worl",
+      "predicted_prob": 0.748,
+      "top_5_tokens": [
+        {
+          "word": "assaulted",
+          "weight": 0.07634776833620555
+        },
+        {
+          "word": "drama",
+          "weight": -0.06144849879639662
+        },
+        {
+          "word": "How",
+          "weight": -0.03867997627959668
+        },
+        {
+          "word": "child",
+          "weight": 0.03444184902906702
+        },
+        {
+          "word": "wearing",
+          "weight": 0.028455718806485317
+        }
+      ],
+      "comprehensiveness": 0.0075,
+      "sufficiency": -0.0397
+    },
+    {
+      "language": "English",
+      "text": "some people buy bottled water that is no different than comes out of the tap. Others pay $3.50 for c",
+      "predicted_prob": 0.7122,
+      "top_5_tokens": [
+        {
+          "word": "Starbucks",
+          "weight": -0.04671617485751335
+        },
+        {
+          "word": "people",
+          "weight": 0.044979681701309115
+        },
+        {
+          "word": "today",
+          "weight": -0.043044883340146604
+        },
+        {
+          "word": "lord",
+          "weight": 0.04043052121579132
+        },
+        {
+          "word": "fool",
+          "weight": 0.030099571085715555
+        }
+      ],
+      "comprehensiveness": 0.0102,
+      "sufficiency": -0.0109
+    }
+  ],
+  "table_7_thresholds": {
+    "threshold_0.50": {
+      "precision": 0.6813,
+      "recall": 0.754,
+      "fpr_by_language": {
+        "English": 0.3512,
+        "Hinglish": 0.6667,
+        "Tanglish": 0.5
+      }
+    },
+    "threshold_0.65": {
+      "precision": 0.749,
+      "recall": 0.5987,
+      "fpr_by_language": {
+        "English": 0.204,
+        "Hinglish": 0.0,
+        "Tanglish": 0.25
+      }
+    },
+    "threshold_0.85": {
+      "precision": 0.8333,
+      "recall": 0.2265,
+      "fpr_by_language": {
+        "English": 0.0468,
+        "Hinglish": 0.0,
+        "Tanglish": 0.0
+      }
+    }
+  }
+}

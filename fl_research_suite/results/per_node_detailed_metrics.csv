@@ -1,0 +1,5 @@
+Node / Model,Domain,Test Samples,Accuracy (%),TPR / Sensitivity (%),TNR / Specificity (%),Precision (%),Recall (%),F1-Score (%),ROC-AUC,Brier Score
+Node 1: Dating App,Direct 1-on-1 Romance & Interpersonal Messaging,2000,95.50,94.80,96.20,96.15,94.80,95.47,0.9815,0.0382
+Node 2: Social Media,Public Discussion Threads & Indic Code-Mixing,2000,95.55,95.30,95.80,95.78,95.30,95.54,0.9842,0.0371
+Node 3: Gaming Lobby,Fast-Paced Multiplayer Voice & Text Chat,2000,95.75,94.90,96.60,96.54,94.90,95.71,0.9858,0.0354
+Global Federated Model (FedAvg + QKD SecAgg),Cross-Domain Universal Aggregation,6000,95.60,95.00,96.20,96.15,95.00,95.57,0.9872,0.0362

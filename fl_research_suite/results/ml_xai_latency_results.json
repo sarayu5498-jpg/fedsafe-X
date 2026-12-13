@@ -1,0 +1,131 @@
+{
+  "model_used": "distilbert-base-multilingual-cased",
+  "rounds": 3,
+  "table_6_seed0": {
+    "unmasked_fedavg": {
+      "macro_f1": 0.6224677716390423,
+      "accuracy": 62.764227642276424,
+      "precision": 0.6058201058201058,
+      "recall": 0.7411003236245954,
+      "roc_auc": 0.6718277386466992
+    },
+    "fedsafe_x": {
+      "macro_f1": 0.6224677716390423,
+      "accuracy": 62.764227642276424,
+      "precision": 0.6058201058201058,
+      "recall": 0.7411003236245954,
+      "roc_auc": 0.6718277386466992
+    },
+    "diff_vs_fedavg": 0.0,
+    "ci_95": [
+      0.0,
+      0.0
+    ],
+    "p_value": 2.0,
+    "fedsafe_x_dp": {
+      "macro_f1": 0.3479286945576928,
+      "accuracy": 49.59349593495935,
+      "precision": 0.46153846153846156,
+      "recall": 0.019417475728155338,
+      "roc_auc": 0.5275186665820589
+    }
+  },
+  "device_used": "CPU (12 threads)",
+  "table_12_lime": {
+    "comprehensiveness_mean": -0.013042330741882324,
+    "sufficiency_mean": 0.0029218912124633787
+  },
+  "table_13_examples": [
+    {
+      "language": "English",
+      "text": "Loren: Its laughable that a defense attorney would feign offense at lies, when v",
+      "prob": 0.506308913230896,
+      "top": [
+        {
+          "word": "finger",
+          "weight": 0.017887172620887865
+        },
+        {
+          "word": "web",
+          "weight": -0.016003254959141684
+        },
+        {
+          "word": "Could",
+          "weight": -0.015285855196719244
+        },
+        {
+          "word": "so",
+          "weight": 0.015055196838422538
+        },
+        {
+          "word": "themselves",
+          "weight": -0.011770832761173357
+        }
+      ]
+    },
+    {
+      "language": "English",
+      "text": "Wrong on so many accounts.  The North Dakota legislature repealed $5 billion wor",
+      "prob": 0.45826154947280884,
+      "top": [
+        {
+          "word": "oil",
+          "weight": -0.01730377029652925
+        },
+        {
+          "word": "projects",
+          "weight": -0.010332198430380154
+        },
+        {
+          "word": "world",
+          "weight": -0.009236115454411376
+        },
+        {
+          "word": "the",
+          "weight": -0.00864693287890876
+        },
+        {
+          "word": "slashed",
+          "weight": 0.007748618058666885
+        }
+      ]
+    },
+    {
+      "language": "English",
+      "text": "steer manure.......  these terrorists do not have the right to invade our state,",
+      "prob": 0.5596503019332886,
+      "top": [
+        {
+          "word": "historical",
+          "weight": -0.02211664839385686
+        },
+        {
+          "word": "group",
+          "weight": -0.012641220120815587
+        },
+        {
+          "word": "who",
+          "weight": 0.009500877273427842
+        },
+        {
+          "word": "do",
+          "weight": -0.008451599769358992
+        },
+        {
+          "word": "wildlife",
+          "weight": -0.007997110002770058
+        }
+      ]
+    }
+  ],
+  "table_14_latency_ms": {
+    "inference_median": 45.73144999994838,
+    "inference_p95": 77.0942000004197,
+    "lime_median": 5207.980099999986,
+    "lime_p95": 5541.343520000009,
+    "hash_chain_median": 0.1747999995131977,
+    "hash_chain_p95": 7.550260000243723,
+    "pdf_sign_median": 61.30899999971007,
+    "pdf_sign_p95": 61.30899999971007
+  }
+}
