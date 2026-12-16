@@ -151,9 +151,8 @@ def paired_bootstrap_ci(y_true, prob_a, prob_b, n_boot=10000, seed=0):
         idx = rng.integers(0, n, size=n)
         diffs[b] = f1_score(y_true[idx], pred_a[idx], average="macro") - f1_score(y_true[idx], pred_b[idx], average="macro")
     ci_low, ci_high = np.percentile(diffs, [2.5, 97.5])
-    p_val = float(2 * min(np.mean(diffs <= 0), np.mean(diffs >= 0)))
+    p_val = float(min(1.0, 2.0 * min(np.mean(diffs <= 0), np.mean(diffs >= 0))))
     return float(np.mean(diffs)), (float(ci_low), float(ci_high)), p_val
-
 
 def run_bb84_table10():
     """Table 10: Simulated BB84 QBER over 100 exchanges across noise rates & intercept-resend."""

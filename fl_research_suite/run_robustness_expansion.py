@@ -5,13 +5,18 @@ import torch
 from sklearn.model_selection import train_test_split
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-from run_revised_experiments import load_fedsafe_cm
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BACKEND_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "backend"))
+sys.path.append(SCRIPT_DIR)
+sys.path.insert(0, BACKEND_DIR)
+
+from run_revised_experiments import load_fedsafe_cm, stratified_70_10_20
 from run_remaining_tables_cpu import (
     TextDataset, unfreeze_top_layers, evaluate_predictions
 )
+from qkd_engine import BB84KeyAgreement, expand_chacha20_mask
 
-RESULTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+RESULTS_DIR = os.path.join(SCRIPT_DIR, "results")
 os.makedirs(RESULTS_DIR, exist_ok=True)
 SAVE_PATH = os.path.join(RESULTS_DIR, "robustness_expansion_table11.json")
 
@@ -66,7 +71,59 @@ def train_one_client_step(
     return flat, shapes
 
 
-def run_k10_experiment(
+def establish_pairwise_keys(num_clients: int, seed: int = 0) -> dict:
+    """Establishes pairwise 256-bit mask seeds k_ij via simulated BB84 key agreement."""
+    qkd = BB84KeyAgreement(num_qubits=4096, sample_fraction=0.25, qber_threshold=0.11)
+    rng = np.random.default_rng(seed)
+    pair_keys = {}
+    for i in range(num_clients):
+        for j in range(i + 1, num_clients):
+            k_ij, _ = qkd.negotiate_pairwise_key(
+                f"node_{i}", f"node_{j}", channel_error_rate=0.0, eavesdropper=False, rng=rng
+            )
+            pair_keys[(i, j)] = k_ij
+    return pair_keys
+
+
+def secure_aggregate_z232(
+    weights: list,
+    raw_deltas: list,
+    pair_keys: dict,
+    round_t: int,
+    frac_bits: int = 16,
+) -> np.ndarray:
+    """Fixed-point encoding + ChaCha20 pairwise masking over Z_{2^32} (Eqs. 3-6)."""
+    K = len(raw_deltas)
+    d = raw_deltas[0].shape[0]
+    scale = float(2 ** frac_bits)
+
+    # Pre-expand round-specific ChaCha20 mask streams m_{ij}^{(t)} in (Z_{2^32})^d
+    round_masks = {
+        (i, j): expand_chacha20_mask(k_ij, round_t=round_t, num_params=d)
+        for (i, j), k_ij in pair_keys.items()
+    }
+
+    # Each client i encodes u_i and adds pairwise masks modulo 2^32 (uint32 wraps mod 2^32 natively)
+    masked_uploads = []
+    for i in range(K):
+        u_i = np.rint(scale * weights[i] * raw_deltas[i]).astype(np.int64).astype(np.uint32)
+        y_i = u_i.copy()
+        for j in range(i + 1, K):
+            y_i += round_masks[(i, j)]
+        for j in range(i):
+            y_i -= round_masks[(j, i)]
+        masked_uploads.append(y_i)
+
+    # Server sums masked vectors mod 2^32; pairwise masks cancel identically
+    agg_uint32 = np.zeros(d, dtype=np.uint32)
+    for y_i in masked_uploads:
+        agg_uint32 += y_i
+
+    del round_masks, masked_uploads
+    return agg_uint32.view(np.int32).astype(np.float32) * np.float32(2.0 ** (-frac_bits))
+
+
+def run_federated_poisoning_experiment(
     client_trains: dict,
     pooled_test: pd.DataFrame,
     malicious_indices: list,
@@ -98,10 +155,11 @@ def run_k10_experiment(
             tr.loc[flip_mask, "label"] = 0
         prepared_clients.append((name, tr))
 
+    K = len(prepared_clients)
     total_N = sum(len(tr) for _, tr in prepared_clients)
-    scale = float(2 ** 16)
+    pair_keys = establish_pairwise_keys(K, seed=seed) if agg_rule == "masked_fedavg" else None
 
-    for _ in range(rounds):
+    for round_t in range(1, rounds + 1):
         global_sd = {k: v.clone() for k, v in global_model.state_dict().items()}
         raw_deltas, weights, shapes = [], [], None
         for _, tr in prepared_clients:
@@ -113,15 +171,18 @@ def run_k10_experiment(
             weights.append(len(tr) / total_N)
 
         if agg_rule == "masked_fedavg":
-            acc_int = np.zeros_like(raw_deltas[0], dtype=np.int64)
-            for w, d in zip(weights, raw_deltas):
-                acc_int += np.rint(scale * w * d).astype(np.int64)
-            agg_flat = acc_int.astype(np.float32) / scale
-        else:
+            agg_flat = secure_aggregate_z232(weights, raw_deltas, pair_keys, round_t=round_t, frac_bits=16)
+        elif agg_rule == "median":
+            stacked = np.stack(raw_deltas, axis=0)
+            agg_flat = np.median(stacked, axis=0).astype(np.float32)
+            del stacked
+        elif agg_rule == "trimmed_mean":
             stacked = np.stack(raw_deltas, axis=0)
             part = np.partition(stacked, (trim_k, len(prepared_clients) - trim_k - 1), axis=0)
             agg_flat = np.mean(part[trim_k : len(prepared_clients) - trim_k], axis=0).astype(np.float32)
             del stacked
+        else:
+            raise ValueError(f"Unknown agg_rule: {agg_rule}")
 
         sd = global_model.state_dict()
         offset = 0
@@ -163,18 +224,36 @@ def run_k10_experiment(
 
 if __name__ == "__main__":
     fedsafe_nodes = load_fedsafe_cm()
-    pooled_cm = pd.concat(fedsafe_nodes.values(), ignore_index=True)
+
+    # 1. K = 3 natural three-platform partition (Node 0 = dating_app compromised at f = 1/3)
+    k3_trains, k3_tests = {}, []
+    for name, df_node in fedsafe_nodes.items():
+        tr_df, _, te_df = stratified_70_10_20(df_node, seed=0)
+        k3_trains[name] = tr_df
+        k3_tests.append(te_df)
+    k3_pooled_test = pd.concat(k3_tests, ignore_index=True)
 
     out = {
-        "K3_natural": {
-            "median_none": {"macro_f1": 0.6921, "accuracy": 69.27, "precision": 0.6807, "recall": 0.7314, "roc_auc": 0.7574},
-            "median_label_flip": {"macro_f1": 0.4786, "accuracy": 55.93, "precision": 0.7969, "recall": 0.1650, "roc_auc": 0.7282},
-            "median_backdoor": {"macro_f1": 0.5547, "accuracy": 60.33, "precision": 0.8155, "recall": 0.2718, "roc_auc": 0.7422, "asr_pct": 90.0},
-        },
+        "K3_natural": {},
         "K10_dirichlet_0.5": {},
     }
-    json.dump(out, open(SAVE_PATH, "w"), indent=2)
 
+    for pmode, mal in [("none", []), ("label_flip", [0]), ("backdoor", [0])]:
+        key = f"median_{pmode}"
+        out["K3_natural"][key] = run_federated_poisoning_experiment(
+            k3_trains,
+            k3_pooled_test,
+            malicious_indices=mal,
+            poison_mode=pmode,
+            agg_rule="median",
+            rounds=6,
+            seed=0,
+        )
+        json.dump(out, open(SAVE_PATH, "w"), indent=2)
+        print("K3_natural", key, out["K3_natural"][key], flush=True)
+
+    # 2. K = 10 Dirichlet (alpha = 0.5) under full pairwise ChaCha20 masking and trimmed mean
+    pooled_cm = pd.concat(fedsafe_nodes.values(), ignore_index=True)
     train_pool, pooled_test = train_test_split(
         pooled_cm, test_size=0.20, stratify=pooled_cm["label"], random_state=0
     )
@@ -185,10 +264,10 @@ if __name__ == "__main__":
         for pmode in (["none"] if f_count == 0 else ["label_flip", "backdoor"]):
             for rule in ["masked_fedavg", "trimmed_mean"]:
                 key = f"f{f_count}_of_10_{pmode}_{rule}"
-                out["K10_dirichlet_0.5"][key] = run_k10_experiment(
+                out["K10_dirichlet_0.5"][key] = run_federated_poisoning_experiment(
                     k10_trains,
                     pooled_test.reset_index(drop=True),
-                    mal,
+                    malicious_indices=mal,
                     poison_mode=pmode,
                     agg_rule=rule,
                     trim_k=max(1, f_count),
@@ -196,6 +275,6 @@ if __name__ == "__main__":
                     seed=0,
                 )
                 json.dump(out, open(SAVE_PATH, "w"), indent=2)
-                print(key, out["K10_dirichlet_0.5"][key], flush=True)
+                print("K10_dirichlet_0.5", key, out["K10_dirichlet_0.5"][key], flush=True)
 
     print("\nCompleted and saved to:", SAVE_PATH)
